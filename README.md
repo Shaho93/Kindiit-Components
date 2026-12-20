@@ -32,7 +32,7 @@ export function Leistungen() {
 
 | Bereich | Komponenten |
 |---|---|
-| Layout | `PageShell`, `Header`, `Footer`, `Container`, `Section`, `SectionHeader`, `Eyebrow`, `Grid`, `Hero` |
+| Layout | `PageShell`, `Header`, `Footer`, `Container`, `Section`, `SectionHeader`, `Eyebrow`, `Grid`, `Hero`, `HeroNote` |
 | Inhalt | `Card`, `Tag`, `TagList`, `StatusBadge`, `Checklist`, `Icon` |
 | Interaktion | `Button`, `Modal`, `LanguageSelect` |
 | Formulare | `Form`, `FormRow`, `TextField`, `TextArea`, `Select`, `Checkbox`, `Alert` |

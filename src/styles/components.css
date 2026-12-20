@@ -108,6 +108,7 @@
 .kd-btn {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -131,9 +132,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
   transform: translateX(-120%);
-  transition: transform 0.5s ease;
+  transition: transform 0.6s ease;
   pointer-events: none;
 }
 
@@ -148,6 +150,7 @@
 .kd-btn--primary:hover {
   background: var(--kd-orange-hover);
   border-color: var(--kd-orange-hover);
+  box-shadow: 0 8px 24px rgba(243, 149, 26, 0.35);
 }
 
 .kd-btn--secondary {
@@ -224,6 +227,24 @@
   max-width: 36rem;
 }
 
+.kd-hero__note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+  color: var(--kd-text-on-dark-muted);
+  font-size: 0.92rem;
+}
+
+.kd-hero__note li::before {
+  content: "✓";
+  color: var(--kd-green);
+  font-weight: 700;
+  margin-inline-end: 0.45rem;
+}
+
 .kd-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -248,9 +269,47 @@
 .kd-card--green { border-top: 4px solid var(--kd-green); }
 .kd-card--orange { border-top: 4px solid var(--kd-orange); }
 
+/* Interaktive Karte: hebt sich an, Farbleiste oben, Icon dreht sich */
+.kd-card--interactive {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.kd-card--interactive::before {
+  content: "";
+  position: absolute;
+  inset-inline: -1px;
+  top: -1px;
+  height: 4px;
+  border-radius: var(--kd-radius) var(--kd-radius) 0 0;
+  background: linear-gradient(90deg, var(--kd-green), var(--kd-orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[dir="rtl"] .kd-card--interactive::before {
+  transform-origin: right;
+  background: linear-gradient(270deg, var(--kd-green), var(--kd-orange));
+}
+
 .kd-card--interactive:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(16, 24, 20, 0.12);
+  transform: translateY(-6px);
+  border-color: rgba(99, 174, 49, 0.35);
+  box-shadow: 0 22px 50px rgba(16, 24, 20, 0.14);
+}
+
+.kd-card--interactive:hover::before {
+  transform: scaleX(1);
+}
+
+.kd-card--interactive .kd-card__icon {
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.3s ease, color 0.3s ease;
+}
+
+.kd-card--interactive:hover .kd-card__icon {
+  transform: rotate(-8deg) scale(1.12);
+  background: var(--kd-green);
+  color: var(--kd-white);
 }
 
 .kd-card__icon {
@@ -276,8 +335,20 @@
   margin-bottom: 0.6em;
 }
 
+/* Body füllt die Karte, damit Tags am Ende unten bündig sitzen */
 .kd-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   color: var(--kd-muted);
+}
+
+.kd-card__body .kd-checklist {
+  color: var(--kd-text);
+}
+
+.kd-card__body > .kd-tags:last-child {
+  margin-top: auto;
 }
 
 .kd-card__body > :last-child {
@@ -289,11 +360,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.25rem;
-  margin-top: auto;
   padding-top: 1.25rem;
   border-top: 1px solid var(--kd-line);
 }
 
+.kd-card__footer:first-child,
 .kd-card__body + .kd-card__footer {
   margin-top: 1.5rem;
 }
@@ -307,6 +378,7 @@
 
 .kd-tag {
   display: inline-block;
+  transition: background 0.2s ease, color 0.2s ease;
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.25rem 0.7rem;
@@ -485,6 +557,13 @@
   background: var(--kd-soft);
 }
 
+.kd-modal__bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
 .kd-modal__close {
   font: inherit;
   font-weight: 700;
@@ -604,22 +683,44 @@
 .kd-alert--error { background: var(--kd-red-soft); border-color: var(--kd-red); color: var(--kd-red); }
 .kd-alert--info { background: var(--kd-orange-soft); border-color: var(--kd-orange); color: var(--kd-orange-dark); }
 
-/* ---------- Sprachauswahl ---------- */
+/* ---------- Sprachauswahl (Pill mit Globus) ---------- */
 .kd-lang-select {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+}
+
+.kd-lang-select__icon {
+  position: absolute;
+  inset-inline-start: 0.6rem;
+  font-size: 0.95rem;
+  pointer-events: none;
 }
 
 .kd-lang-select select {
-  font: inherit;
-  font-size: 0.95rem;
-  padding: 0.35rem 0.5rem;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.45rem 1.9rem 0.45rem 2rem;
   border: 1px solid var(--kd-line);
-  border-radius: var(--kd-radius-sm);
-  background: var(--kd-white);
+  border-radius: 999px;
+  background: var(--kd-white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center;
   color: var(--kd-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.kd-lang-select select:focus-visible {
+  outline: 3px solid rgba(99, 174, 49, 0.45);
+  outline-offset: 2px;
+}
+
+[dir="rtl"] .kd-lang-select select {
+  padding: 0.45rem 2rem 0.45rem 1.9rem;
+  background-position: left 0.75rem center;
 }
 
 /* ---------- Responsive ---------- */

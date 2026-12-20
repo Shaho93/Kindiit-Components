@@ -5,7 +5,7 @@ import "./styles/components.css";
 
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from "./components/Button";
 export { Container, Section, SectionHeader, Eyebrow, Grid, type SectionTone } from "./components/Layout";
-export { Hero } from "./components/Hero";
+export { Hero, HeroNote } from "./components/Hero";
 export { Card } from "./components/Card";
 export { Tag, TagList, StatusBadge, type TagTone, type Status } from "./components/Tag";
 export { Checklist } from "./components/Checklist";

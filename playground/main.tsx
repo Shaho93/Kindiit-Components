@@ -12,6 +12,7 @@ import {
   Grid,
   Header,
   Hero,
+  HeroNote,
   Icon,
   iconPaths,
   LanguageSelect,
@@ -52,6 +53,7 @@ function App() {
       <Hero
         eyebrow="KindiIT Components"
         title="Bausteine für alle KindiIT-Apps"
+        note={<HeroNote items={["React 19", "TypeScript", "RTL-fähig"]} />}
         actions={
           <>
             <Button href="#karten">Komponenten ansehen</Button>
@@ -80,7 +82,7 @@ function App() {
       <Section id="karten" tone="soft">
         <SectionHeader eyebrow="Card · Grid · Tag" title="Karten" />
         <Grid columns={3}>
-          <Card icon={<Icon name="restaurant" size={28} />} title="Restaurants" accent="green">
+          <Card icon={<Icon name="restaurant" size={28} />} title="Restaurants" accent="green" interactive>
             <Checklist items={["Online-Reservierung", "Digitale Speisekarte", "Bestellungen"]} />
           </Card>
           <Card icon={<Icon name="club" size={28} />} title="Vereine" accent="orange">
@@ -146,6 +148,7 @@ function App() {
         open={modal}
         onClose={() => setModal(false)}
         title="Beispiel-Dialog"
+        barActions={<a href="https://kindiit.de">kindiit.de</a>}
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={() => setModal(false)}>
