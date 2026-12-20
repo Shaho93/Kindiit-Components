@@ -1,0 +1,22 @@
+# Prüft Pushes und Pull Requests: Typen, Bibliotheks-Build und Spielwiese. Kein Deployment.
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # TODO: package-lock.json einchecken und auf "npm ci" umstellen
+      - run: npm install --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run build:playground
