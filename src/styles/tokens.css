@@ -1,0 +1,37 @@
+/* KindiIT Design-Tokens – Farben aus dem Logo (wie kindiit.de).
+   Apps können einzelne Werte überschreiben, z. B. :root { --kd-radius: 8px; } */
+:root {
+  --kd-green: #63ae31;
+  --kd-green-dark: #3d7a1a; /* Text auf Weiß (ausreichender Kontrast) */
+  --kd-green-soft: #e5f4e4;
+  --kd-orange: #f3951a;
+  --kd-orange-hover: #f7a73f;
+  --kd-orange-dark: #b5650a;
+  --kd-orange-soft: #fdf1e1;
+  --kd-red: #b42318;
+  --kd-red-soft: #fdecea;
+
+  --kd-ink: #101814;
+  --kd-ink-2: #1a2620;
+  --kd-text: #1f2a24;
+  --kd-text-on-dark: #d7e0da;
+  --kd-text-on-dark-muted: #b9c6bd;
+  --kd-muted: #56635b;
+  --kd-line: #e2e8e3;
+  --kd-input-border: #c9d3cc;
+  --kd-soft: #f4f8f1;
+  --kd-white: #ffffff;
+
+  --kd-radius: 14px;
+  --kd-radius-sm: 8px;
+  --kd-shadow: 0 10px 30px rgba(16, 24, 20, 0.08);
+  --kd-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+  /* Systemschriften: schnell und ohne externe Anbieter (DSGVO) */
+  --kd-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kd-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --kd-container: 1120px;
+  --kd-container-narrow: 760px;
+  --kd-header-height: 72px;
+}
